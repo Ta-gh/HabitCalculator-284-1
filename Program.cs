@@ -72,7 +72,7 @@ namespace HabitCalculator
                         break;
                     case "14":
                         // TODO: Студент 14: Добавить вызов функции CalculateStretch()
-                        Console.WriteLine("Функция растяжки и разминки пока не реализована.");
+                        CalculateStretch();
                         break;
                     case "15":
                         // TODO: Студент 15: Добавить вызов функции CalculateMood()
@@ -171,7 +171,25 @@ namespace HabitCalculator
 }
 
         // СТУДЕНТ 14: Добавьте сюда метод CalculateStretch()
-        //
+        static void CalculateStretch()
+{
+    Console.Write("Сколько минут вы делали растяжку/разминку сегодня? ");
+    int minutes = int.Parse(Console.ReadLine());
+    int norm = 10;
+    double progress = (double)minutes / norm * 100;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Растяжка: {minutes} мин");
+    Console.WriteLine($"Норма: {norm} мин");
+    Console.WriteLine($"Выполнено: {progress:F0}% от нормы");
+    Console.Write("\nРекомендация: ");
+    if (minutes == 0)
+        Console.WriteLine("Вы не растягивались. Начните с 5 минут утром — это разбудит тело.");
+    else if (minutes < norm)
+        Console.WriteLine("Хорошее начало! Добавьте ещё пару упражнений до нормы.");
+    else
+        Console.WriteLine("Отлично! Регулярная растяжка снижает риск травм и улучшает осанку.");
+}
+
         // СТУДЕНТ 15: Добавьте сюда метод CalculateMood()
         static void CalculateMood()
 {
