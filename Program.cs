@@ -68,7 +68,7 @@ namespace HabitCalculator
                         break;
                     case "13":
                         // TODO: Студент 13: Добавить вызов функции CalculateFloors()
-                        Console.WriteLine("Функция пройденных этажей пока не реализована.");
+                        CalculateFloors();
                         break;
                     case "14":
                         // TODO: Студент 14: Добавить вызов функции CalculateStretch()
@@ -150,7 +150,26 @@ namespace HabitCalculator
         // СТУДЕНТ 12: Добавьте сюда метод CalculateScreenTime()
         //
         // СТУДЕНТ 13: Добавьте сюда метод CalculateFloors()
-        //
+        static void CalculateFloors()
+{
+    Console.Write("Сколько этажей вы прошли сегодня по лестнице? ");
+    int floors = int.Parse(Console.ReadLine());
+    int stepsPerFloor = 20;
+    int totalSteps = floors * stepsPerFloor;
+    double calories = totalSteps * 0.1;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Пройдено: {floors} этажей");
+    Console.WriteLine($"Ступеней: {totalSteps}");
+    Console.WriteLine($"Сожжено: {calories:F0} ккал");
+    Console.Write("\nРекомендация: ");
+    if (floors < 5)
+        Console.WriteLine("Мало! Старайтесь пользоваться лестницей вместо лифта.");
+    else if (floors < 15)
+        Console.WriteLine("Хороший результат! Лестница — отличная кардионагрузка.");
+    else
+        Console.WriteLine("Отлично! Вы серьёзно нагружаете ноги и сердце. Так держать!");
+}
+
         // СТУДЕНТ 14: Добавьте сюда метод CalculateStretch()
         //
         // СТУДЕНТ 15: Добавьте сюда метод CalculateMood()
