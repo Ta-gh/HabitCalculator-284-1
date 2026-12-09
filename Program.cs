@@ -76,7 +76,7 @@ namespace HabitCalculator
                         break;
                     case "15":
                         // TODO: Студент 15: Добавить вызов функции CalculateMood()
-                        Console.WriteLine("Функция уровня настроения пока не реализована.");
+                        CalculateMood();
                         break;
                     case "0":
                         running = false;
@@ -173,7 +173,23 @@ namespace HabitCalculator
         // СТУДЕНТ 14: Добавьте сюда метод CalculateStretch()
         //
         // СТУДЕНТ 15: Добавьте сюда метод CalculateMood()
-        //
+        static void CalculateMood()
+{
+    Console.Write("Оцените ваше настроение сегодня (от 1 до 10): ");
+    int mood = int.Parse(Console.ReadLine());
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Настроение: {mood}/10");
+    Console.Write("\nРекомендация: ");
+    if (mood <= 3)
+        Console.WriteLine("Похоже, день был трудным. Попробуйте прогулку, музыку или разговор с близким человеком.");
+    else if (mood <= 6)
+        Console.WriteLine("Неплохо! Немного физической активности или любимое хобби поднимут настроение.");
+    else if (mood <= 8)
+        Console.WriteLine("Хорошее настроение! Запомните, что ему способствовало, и повторяйте это.");
+    else
+        Console.WriteLine("Прекрасно! Вы на волне! Поделитесь позитивом с окружающими.");
+}
+
         // ============================================================
     }
 }
