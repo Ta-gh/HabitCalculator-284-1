@@ -59,7 +59,7 @@ namespace HabitCalculator
                         break;
                     case "11":
                         // TODO: Студент 11: Добавить вызов функции CalculateMacros()
-                        Console.WriteLine("Функция баланса БЖУ пока не реализована.");
+                        CalculateMacros();
                         break;
                     case "12":
                         // TODO: Студент 12: Добавить вызов функции CalculateScreenTime()
@@ -251,7 +251,24 @@ namespace HabitCalculator
         // СТУДЕНТ 10: Добавьте сюда метод CalculateHeartRate()
         //
         // СТУДЕНТ 11: Добавьте сюда метод CalculateMacros()
-        //
+        static void CalculateMacros()
+{
+    Console.Write("Введите ваш вес (кг): ");
+    double weight = double.Parse(Console.ReadLine());
+
+    double protein = weight * 1.5;
+    double fat = weight * 1.0;
+    double carbs = weight * 2.5;
+    double totalCalories = protein * 4 + fat * 9 + carbs * 4;
+    Console.WriteLine($"\nРезультаты (дневная норма):");
+    Console.WriteLine($"Белки:    {protein:F0} г ({protein * 4:F0} ккал)");
+    Console.WriteLine($"Жиры:     {fat:F0} г ({fat * 9:F0} ккал)");
+    Console.WriteLine($"Углеводы: {carbs:F0} г ({carbs * 4:F0} ккал)");
+    Console.WriteLine($"Итого:    {totalCalories:F0} ккал");
+    Console.Write("\nРекомендация: ");
+    Console.WriteLine("Старайтесь придерживаться этих норм. Распределите питание на 4-5 приёмов.");
+}
+
         // СТУДЕНТ 12: Добавьте сюда метод CalculateScreenTime()
         //
         // СТУДЕНТ 13: Добавьте сюда метод CalculateFloors()
