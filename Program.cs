@@ -63,7 +63,7 @@ namespace HabitCalculator
                         break;
                     case "12":
                         // TODO: Студент 12: Добавить вызов функции CalculateScreenTime()
-                        Console.WriteLine("Функция времени за экраном пока не реализована.");
+                        CalculateScreenTime();
                         break;
                     case "13":
                         // TODO: Студент 13: Добавить вызов функции CalculateFloors()
@@ -270,7 +270,26 @@ namespace HabitCalculator
 }
 
         // СТУДЕНТ 12: Добавьте сюда метод CalculateScreenTime()
-        //
+        static void CalculateScreenTime()
+{
+    Console.Write("Сколько часов вы провели за экраном (развлечения)? ");
+    int hours = int.Parse(Console.ReadLine());
+    int norm = 2;
+    double percent = (double)hours / norm * 100;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Время за экраном: {hours} ч");
+    Console.WriteLine($"Норма: {norm} ч");
+    Console.WriteLine($"Использовано: {percent:F0}% от нормы");
+    Console.Write("\nРекомендация: ");
+    if (hours <= norm)
+        Console.WriteLine("Отлично! Вы укладываетесь в норму. Экранное время под контролем.");
+    else if (hours <= 4)
+        Console.WriteLine("Вы превышаете норму. Попробуйте заменить часть экранного времени прогулкой.");
+    else
+        Console.WriteLine("Значительное превышение! Делайте перерыв каждые 30 минут и чаще бывайте на улице.");
+}
+
+    
         // СТУДЕНТ 13: Добавьте сюда метод CalculateFloors()
         static void CalculateFloors()
 {
