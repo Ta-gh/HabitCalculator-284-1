@@ -35,8 +35,7 @@ namespace HabitCalculator
                         Console.WriteLine("Функция подсчёта калорий пока не реализована.");
                         break;
                     case "5":
-                        // TODO: Студент 5: Добавить вызов функции CalculateMeditation()
-                        Console.WriteLine("Функция минут медитации пока не реализована.");
+                        CalculateMeditation();
                         break;
                     case "6":
                         // TODO: Студент 6: Добавить вызов функции CalculateSquats()
@@ -151,6 +150,28 @@ namespace HabitCalculator
         // СТУДЕНТ 4: Добавьте сюда метод CalculateCalories()
         //
         // СТУДЕНТ 5: Добавьте сюда метод CalculateMeditation()
+        static void CalculateMeditation()
+        {
+    Console.Write("Сколько минут вы медитировали сегодня? ");
+    int minutes = int.Parse(Console.ReadLine());
+    int norm = 10;
+    double stressReduction = Math.Min(minutes * 10, 100);
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Время медитации: {minutes} минут");
+    Console.WriteLine($"Снижение уровня стресса: {stressReduction:F0}%");
+    if (minutes >= norm)
+        Console.WriteLine($"Отлично! Вы выполнили норму ({norm} минут)!");
+    else
+        Console.WriteLine($"До нормы осталось {norm - minutes} минут.");
+    Console.Write("\nМотивация: ");
+    if (minutes < 5)
+        Console.WriteLine("Начните с 5 минут в день. Это уже принесёт пользу!");
+    else if (minutes < 10)
+        Console.WriteLine("Хороший старт! Добавьте ещё немного для полной нормы.");
+    else
+        Console.WriteLine("Великолепно! Регулярная медитация улучшает качество жизни!");
+}
+
         //
         // СТУДЕНТ 6: Добавьте сюда метод CalculateSquats()
         //
