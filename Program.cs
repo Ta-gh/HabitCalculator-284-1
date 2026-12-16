@@ -52,7 +52,7 @@ namespace HabitCalculator
                         break;
                     case "9":
                         // TODO: Студент 9: Добавить вызов функции CalculateBMI()
-                        Console.WriteLine("Функция калькулятора ИМТ пока не реализована.");
+                        CalculateBMI();
                         break;
                     case "10":
                         // TODO: Студент 10: Добавить вызов функции CalculateHeartRate()
@@ -142,7 +142,37 @@ namespace HabitCalculator
         // СТУДЕНТ 8: Добавьте сюда метод CalculateSleep()
         //
         // СТУДЕНТ 9: Добавьте сюда метод CalculateBMI()
-        //
+        static void CalculateBMI()
+{
+    Console.Write("Введите ваш вес (кг): ");
+    double weight = double.Parse(Console.ReadLine());
+    Console.Write("Введите ваш рост (см): ");
+    double height = double.Parse(Console.ReadLine());
+    double heightM = height / 100.0;
+    double bmi = weight / (heightM * heightM);
+    string category;
+    if (bmi < 18.5)
+        category = "Дефицит массы тела";
+    else if (bmi < 25)
+        category = "Норма";
+    else if (bmi < 30)
+        category = "Избыточный вес";
+    else
+        category = "Ожирение";
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"ИМТ: {bmi:F1}");
+    Console.WriteLine($"Категория: {category}");
+    Console.Write("\nРекомендация: ");
+    if (bmi < 18.5)
+        Console.WriteLine("Обратите внимание на питание. Рекомендована консультация врача.");
+    else if (bmi < 25)
+        Console.WriteLine("Ваш вес в норме. Продолжайте поддерживать здоровый образ жизни!");
+    else if (bmi < 30)
+        Console.WriteLine("Рекомендуется больше физической активности и контроль питания.");
+    else
+        Console.WriteLine("Обратитесь к врачу для составления плана снижения веса.");
+}
+
         // СТУДЕНТ 10: Добавьте сюда метод CalculateHeartRate()
         //
         // СТУДЕНТ 11: Добавьте сюда метод CalculateMacros()
