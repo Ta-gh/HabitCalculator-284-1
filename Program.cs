@@ -47,7 +47,7 @@ namespace HabitCalculator
                         break;
                     case "8":
                         // TODO: Студент 8: Добавить вызов функции CalculateSleep()
-                        Console.WriteLine("Функция качества сна пока не реализована.");
+                        CalculateSleep();
                         break;
                     case "9":
                         // TODO: Студент 9: Добавить вызов функции CalculateBMI()
@@ -198,7 +198,24 @@ namespace HabitCalculator
         // СТУДЕНТ 7: Добавьте сюда метод CalculateWorkoutCalories()
         //
         // СТУДЕНТ 8: Добавьте сюда метод CalculateSleep()
-        //
+        static void CalculateSleep()
+{
+    Console.Write("Сколько часов вы спали вчера? ");
+    int hours = int.Parse(Console.ReadLine());
+    int normMin = 7;
+    int normMax = 9;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Сон: {hours} ч");
+    Console.WriteLine($"Норма: {normMin}–{normMax} ч");
+    Console.Write("\nРекомендация: ");
+    if (hours < normMin)
+        Console.WriteLine($"Вы недосыпаете {normMin - hours} ч. Хронический недосып снижает концентрацию и иммунитет.");
+    else if (hours > normMax)
+        Console.WriteLine($"Вы пересыпаете {hours - normMax} ч. Избыток сна тоже вреден — попробуйте режим.");
+    else
+        Console.WriteLine("Отличный сон! Вы в пределах нормы. Так держать!");
+}
+
         // СТУДЕНТ 9: Добавьте сюда метод CalculateBMI()
         static void CalculateBMI()
 {
