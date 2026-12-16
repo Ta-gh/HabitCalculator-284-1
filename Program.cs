@@ -20,7 +20,7 @@ namespace HabitCalculator
                 {
                     case "1":
                         // TODO: Студент 1: Добавить вызов функции CalculateSteps()
-                        Console.WriteLine("Функция подсчёта шагов пока не реализована.");
+                        CalculateSteps();
                         break;
                     case "2":
                         // TODO: Студент 2: Добавить вызов функции CalculateWater()
@@ -126,7 +126,24 @@ namespace HabitCalculator
         // ============================================================
         //
         // СТУДЕНТ 1: Добавьте сюда метод CalculateSteps()
-        //
+        static void CalculateSteps()
+{
+    Console.Write("Введите количество шагов за сегодня: ");
+    int steps = int.Parse(Console.ReadLine());
+    double kilometers = steps * 0.75 / 1000;
+    double calories = steps * 0.04;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Пройдено: {kilometers:F2} км");
+    Console.WriteLine($"Сожжено: {calories:F0} ккал");
+    Console.Write("\nРекомендация: ");
+    if (steps < 5000)
+        Console.WriteLine("Мало двигаетесь! Постарайтесь проходить минимум 5000 шагов.");
+    else if (steps < 10000)
+        Console.WriteLine("Хороший результат! Но до нормы 10000 шагов ещё немного.");
+    else
+        Console.WriteLine("Отлично! Вы выполнили норму шагов!");
+}
+
         // СТУДЕНТ 2: Добавьте сюда метод CalculateWater()
         //
         // СТУДЕНТ 3: Добавьте сюда метод CalculatePages()
