@@ -23,9 +23,9 @@ namespace HabitCalculator
                         CalculateSteps();
                         break;
                     case "2":
-                        // TODO: Студент 2: Добавить вызов функции CalculateWater()
-                        Console.WriteLine("Функция подсчёта воды пока не реализована.");
+                        CalculateWater();
                         break;
+
                     case "3":
                         // TODO: Студент 3: Добавить вызов функции CalculatePages()
                         Console.WriteLine("Функция прочитанных страниц пока не реализована.");
@@ -144,7 +144,27 @@ namespace HabitCalculator
 }
 
         // СТУДЕНТ 2: Добавьте сюда метод CalculateWater()
-        //
+        
+        static void CalculateWater()
+{
+    Console.Write("Сколько стаканов воды (250 мл) вы выпили сегодня? ");
+    int glasses = int.Parse(Console.ReadLine());
+    double liters = glasses * 0.25;
+    double norm = 2.0;
+    double percent = (liters / norm) * 100;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Выпито: {liters:F1} литров");
+    Console.WriteLine($"Выполнено: {percent:F0}% от нормы (2 литра)");
+    Console.Write("\nРекомендация: ");
+    if (liters < 1.0)
+        Console.WriteLine("Пейте больше воды! Это важно для здоровья.");
+    else if (liters < 2.0)
+        Console.WriteLine("Хорошо, но до нормы ещё немного. Выпейте ещё стакан!");
+    else
+        Console.WriteLine("Отлично! Вы поддерживаете водный баланс!");
+}
+
+
         // СТУДЕНТ 3: Добавьте сюда метод CalculatePages()
         //
         // СТУДЕНТ 4: Добавьте сюда метод CalculateCalories()
